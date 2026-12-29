@@ -1,0 +1,28 @@
+name: Contribution snake
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 0 * * *"
+  push:
+    paths:
+      - ".github/workflows/snake.yml"
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: codarshh
+          outputs: assets/snake.svg?palette=github-dark
+      - name: Commit generated SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/snake.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Update contribution animation"
+            git push
+          fi
