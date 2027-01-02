@@ -65,3 +65,5 @@ REST APIs · JWT · Google OAuth
 ---
 
 <p align="center">Always learning. Always building.</p>
+
+<!-- Profile README refresh -->
